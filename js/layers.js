@@ -35,8 +35,10 @@ addLayer("p", {
     resetsNothing() {return true},
     canBuyMax() {return hasMilestone('p',27) || hasMilestone('a',0)},
     autoPrestige() {return hasMilestone('snd',0) || hasMilestone('a',0)},
-    onReset() {if (player.points.lte(1)) player.points = new Decimal (1)},
-    onReset() {if (hasUpgrade('per', 24)) player.p.points = player.p.points.mul(11)},
+    onReset() {
+        if (player.points.lte(1)) player.points = new Decimal(1)
+        if (hasUpgrade('per', 24)) player.p.points = player.p.points.mul(11)
+    },
     effectDescription() {
         return 'here is the color index:<br>'+
                '<span style="color: #5cb85c; font-weight: bold; font-size: 14px;">Green</span> means first milestone.<br>' +
@@ -1630,7 +1632,7 @@ addLayer("univ", {
     },
     branches: ['sup'], 
     row: 9, 
-    layerShown(){ return hasUpgrade('sup', 21) || player.univ.best.gte(1) || hasMilestone('univ', 0) },
+    layerShown(){ return hasUpgrade('sup', 21) || player.univ.points.gte(1) || player.univ.best.gte(1) || player.univ.total.gte(1) || hasMilestone('univ', 0) },
 })
 
 addLayer("terri", {
@@ -1686,7 +1688,7 @@ addLayer("terri", {
         if (hasUpgrade('awf',24)) Gen = new Decimal(1000)
         if (hasUpgrade('terri',64)) Gen = new Decimal(1e5)
         if (hasUpgrade('dia',14)) Gen = new Decimal(1e6)
-        if ((hasUpgrade('alr',14)) && (!hasUpgrade("terri", 84))) Gen = new Decimal(player.terri.points.mag)
+        if ((hasUpgrade('alr',14)) && (!hasUpgrade("terri", 84))) Gen = player.terri.points
         if (player.terri.points.gte(1e6) && (!hasUpgrade('dia',14) && (!hasUpgrade("terri", 61)))) Gen = new Decimal(0)
         if (player.terri.points.gte(1e9) && (!hasUpgrade('alr',14) && (!hasUpgrade("terri", 61)))) Gen = new Decimal(0)
         if ((player.terri.points.gte(9.0071993e15)) && (!hasUpgrade("terri", 81))) Gen = new Decimal(0)
@@ -3695,6 +3697,11 @@ addLayer("ult", {
     gainExp() { // Calculate the exponent on main currency from bonuses
         exp = new Decimal (1)
         return exp
+    },
+    update(diff) {
+        if (hasMilestone('univ', 2) && player.ult.points.eq(0) && player.points.lt(10)) {
+            player.points = new Decimal(10)
+        }
     },
     resetsNothing() {return hasMilestone('univ',2)},
     autoPrestige() {return hasMilestone('univ',2)},
