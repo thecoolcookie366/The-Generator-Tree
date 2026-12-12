@@ -1088,27 +1088,27 @@ addLayer("cmg", {
         return `
         <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 20px;">
             <button onclick="player.cmg.currentTab = 'mining'" 
-                    style="width: 140px; height: 40px; border-radius: 5px; border: 1px solid #315131; cursor: pointer; font-family: monospace; font-size: 14px; font-weight: bold; transition: all 0.2s
-                    background-color: ${player.cmg.currentTab === 'mining' ? '#315131' : '#151a15'}
-                    color: ${player.cmg.currentTab === 'mining' ? '#89e188' : '#a0a0a0'}">
+                    style="width: 140px; height: 40px; border-radius: 5px; border: 1px solid #315131; cursor: pointer; font-family: monospace; font-size: 14px; font-weight: bold; transition: all 0.2s;
+                    background-color: ${player.cmg.currentTab === 'mining' ? '#315131' : '#151a15'};
+                    color: ${player.cmg.currentTab === 'mining' ? '#89e188' : '#a0a0a0'};">
                 mining
             </button>
             <button onclick="player.cmg.currentTab = 'upgrades'" 
-                    style="width: 140px; height: 40px; border-radius: 5px; border: 1px solid #315131; cursor: pointer; font-family: monospace; font-size: 14px; font-weight: bold; transition: all 0.2s
-                    background-color: ${player.cmg.currentTab === 'upgrades' ? '#315131' : '#151a15'}
-                    color: ${player.cmg.currentTab === 'upgrades' ? '#89e188' : '#a0a0a0'}">
+                    style="width: 140px; height: 40px; border-radius: 5px; border: 1px solid #315131; cursor: pointer; font-family: monospace; font-size: 14px; font-weight: bold; transition: all 0.2s;
+                    background-color: ${player.cmg.currentTab === 'upgrades' ? '#315131' : '#151a15'};
+                    color: ${player.cmg.currentTab === 'upgrades' ? '#89e188' : '#a0a0a0'};">
                 upgrades
             </button>
             <button onclick="player.cmg.currentTab = 'items'" 
-                    style="width: 140px; height: 40px; border-radius: 5px; border: 1px solid #315131; cursor: pointer; font-family: monospace; font-size: 14px; font-weight: bold; transition: all 0.2s
-                    background-color: ${player.cmg.currentTab === 'items' ? '#315131' : '#151a15'}
-                    color: ${player.cmg.currentTab === 'items' ? '#89e188' : '#a0a0a0'}">
+                    style="width: 140px; height: 40px; border-radius: 5px; border: 1px solid #315131; cursor: pointer; font-family: monospace; font-size: 14px; font-weight: bold; transition: all 0.2s;
+                    background-color: ${player.cmg.currentTab === 'items' ? '#315131' : '#151a15'};
+                    color: ${player.cmg.currentTab === 'items' ? '#89e188' : '#a0a0a0'};">
                 items
             </button>
             <button onclick="player.cmg.currentTab = 'pickaxes'" 
-                    style="width: 140px; height: 40px; border-radius: 5px; border: 1px solid #315131; cursor: pointer; font-family: monospace; font-size: 14px; font-weight: bold; transition: all 0.2s
-                    background-color: ${player.cmg.currentTab === 'pickaxes' ? '#315131' : '#151a15'}
-                    color: ${player.cmg.currentTab === 'pickaxes' ? '#89e188' : '#a0a0a0'}">
+                    style="width: 140px; height: 40px; border-radius: 5px; border: 1px solid #315131; cursor: pointer; font-family: monospace; font-size: 14px; font-weight: bold; transition: all 0.2s;
+                    background-color: ${player.cmg.currentTab === 'pickaxes' ? '#315131' : '#151a15'};
+                    color: ${player.cmg.currentTab === 'pickaxes' ? '#89e188' : '#a0a0a0'};">
                 pickaxes
             </button>
         </div>
