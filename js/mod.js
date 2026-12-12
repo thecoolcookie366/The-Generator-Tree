@@ -2,8 +2,49 @@ let modInfo = {
 	name: "The Generator Tree",
 	author: "thecoolcookie366",
 	pointsName: "money",
-	modFiles: ["layers.js", "tree.js"],
+	modFiles: [
+		"layers.js",
 
+		// Side Side Layers
+		"Side Side Layers/bst1.js",
+		"Side Side Layers/cmg.js",
+		"Side Side Layers/mas.js",
+		"Side Side Layers/plv.js",
+		"Side Side Layers/sott.js",
+		"Side Side Layers/sss.js",
+
+		// Prestige Layers
+		"Prestige Layers/p.js",
+		"Prestige Layers/a.js",
+		"Prestige Layers/univ.js",
+
+		// Generators
+		"Generators/abs.js",
+		"Generators/alr.js",
+		"Generators/awf.js",
+		"Generators/dec.js",
+		"Generators/exc.js",
+		"Generators/flw.js",
+		"Generators/good.js",
+		"Generators/med.js",
+		"Generators/per.js",
+		"Generators/sup.js",
+		"Generators/terri.js",
+		"Generators/ult.js",
+
+		// Side Layers
+		"Side Layers/dia.js",
+		"Side Layers/lv.js",
+		"Side Layers/mass.js",
+		"Side Layers/pri.js",
+		"Side Layers/qua.js",
+		"Side Layers/rad.js",
+		"Side Layers/snd.js",
+		"Side Layers/ter.js",
+		"Side Layers/xp.js",
+
+		"tree.js"
+	],
 	discordName: "Cookie's Creations Server",
 	discordLink: "https://discord.gg",
 	initialStartPoints: new Decimal (10), 
