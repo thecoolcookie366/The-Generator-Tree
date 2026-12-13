@@ -108,6 +108,9 @@ addLayer("mass", {
             player.mass.tier = new Decimal(590001)
             player.mass.rank = new Decimal(9.98e8)
         }
+        if (getBuyableAmount(this.layer, 61).gt(0)) {
+            setBuyableAmount(this.layer, 61, new Decimal(0))
+        }
     },
     baseResource: "money", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
@@ -1214,7 +1217,7 @@ addLayer("mass", {
                     "height": "260px",
                     "border-radius": "8px",
                     "font-size": "14px",
-                    "cursor": "pointer",
+                    "cursor": "not-allowed",
                     "padding": "20px",
                     "display": "flex",
                     "align-items": "center",
@@ -1257,15 +1260,10 @@ addLayer("mass", {
                 return leftSide + rightSide
             },
             canAfford() {
-                return player.points.gte(this.cost(getBuyableAmount(this.layer, this.id)))
+                return false
             },
-            buy() {
-                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
-            },
-            buyMax() {
-                if (!this.canAfford()) return
-                setBuyableAmount(this.layer, this.id, new Decimal(1))
-            }
+            buy() {},
+            buyMax() {}
         },
     },
     milestones: {
