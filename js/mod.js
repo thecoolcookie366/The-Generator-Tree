@@ -8,6 +8,7 @@ let modInfo = {
 		// Side Side Layers
 		"Side Side Layers/bst1.js",
 		"Side Side Layers/cmg.js",
+		"Side Side Layers/ev200.js",
 		"Side Side Layers/mas.js",
 		"Side Side Layers/plv.js",
 		"Side Side Layers/sott.js",
