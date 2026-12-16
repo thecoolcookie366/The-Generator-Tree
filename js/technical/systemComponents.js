@@ -173,7 +173,7 @@ var systemComponents = {
             </tr>
             <tr>
                 <td><button class="opt" onclick="toggleOpt('hideChallenges')">Completed Challenges: {{ options.hideChallenges?"HIDDEN":"SHOWN" }}</button></td>
-                <td><button class="opt" onclick="toggleOpt('forceOneTab'); needsCanvasUpdate = true">Single-Tab Mode: {{ options.forceOneTab?"ALWAYS":"AUTO" }}</button></td>
+                <td><button class="opt" onclick="openNotationPopup()">Notation:<br>{{ options.notation === 'overcomplicated' ? 'Overcomplicated Maths' : (options.notation === 'overcomplicated_clean' ? 'Overcomplicated (No Tags)' : (options.notation === 'simplified' ? 'Simplified Maths' : (options.notation === 'simplified_clean' ? 'Simplified (No Tags)' : (options.notation === 'blind' ? 'Blind' : "TMT's Original")))) }}</button></td>
 				<td><button class="opt" onclick="toggleOpt('forceTooltips'); needsCanvasUpdate = true">Shift-Click to Toggle Tooltips: {{ options.forceTooltips?"ON":"OFF" }}</button></td>
 			</tr> 
 			<tr>

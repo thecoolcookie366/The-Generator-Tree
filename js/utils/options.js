@@ -11,7 +11,7 @@ function getStartOptions() {
 		offlineProd: true,
 		hideChallenges: false,
 		showStory: true,
-		forceOneTab: false,
+		forceOneTab: true,
 		oldStyle: false,
 		forceTooltips: true,
 		hideMilestonePopups: false,
@@ -22,6 +22,7 @@ function getStartOptions() {
 		musicVolume: 50,
 		musicExtra: false,
 		musicTrack: "bgm2",
+		notation: "tmt",
 	}
 }
 
@@ -86,3 +87,63 @@ function milestoneShown(layer, id) {
 }
 
 let formatOption = (opt) => opt ? 'ON' : 'OFF'
+
+function openNotationPopup() {
+	if (document.getElementById('notation-popup-overlay')) return;
+
+	let overlay = document.createElement('div');
+	overlay.id = 'notation-popup-overlay';
+	overlay.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:99999;';
+
+	let box = document.createElement('div');
+	box.style.cssText = 'background:var(--background);border:3px solid var(--color);border-radius:15px;padding:24px;min-width:280px;max-width:90%;text-align:center;color:var(--color);font-family:inherit;box-shadow:0 0 25px rgba(0,0,0,0.8);';
+
+	let title = document.createElement('h2');
+	title.innerText = 'Select Notation';
+	title.style.cssText = 'margin-top:0;margin-bottom:16px;';
+	box.appendChild(title);
+
+	const modes = [
+		{ id: "tmt", label: "TMT's Original" },
+		{ id: "overcomplicated", label: "Overcomplicated Maths" },
+		{ id: "overcomplicated_clean", label: "Overcomplicated Maths (No Tags)" },
+		{ id: "simplified", label: "Simplified Maths" },
+		{ id: "simplified_clean", label: "Simplified Maths (No Tags)" },
+		{ id: "blind", label: "Blind" },
+	];
+
+	modes.forEach(mode => {
+		let btn = document.createElement('button');
+		let active = (options.notation || 'tmt') === mode.id;
+		btn.innerText = mode.label + (active ? ' (Active)' : '');
+		btn.className = 'opt';
+		btn.style.cssText = 'display:block;width:100%;margin:8px 0;padding:10px;cursor:pointer;font-size:15px;';
+		if (active) {
+			btn.style.borderColor = '#44ff44';
+			btn.style.color = '#44ff44';
+		}
+		btn.onclick = function() {
+			Vue.set(options, 'notation', mode.id);
+			save();
+			document.body.removeChild(overlay);
+			openNotationPopup();
+		};
+		box.appendChild(btn);
+	});
+
+	let closeBtn = document.createElement('button');
+	closeBtn.innerText = 'Close';
+	closeBtn.className = 'opt';
+	closeBtn.style.cssText = 'display:block;width:100%;margin-top:16px;padding:8px;cursor:pointer;border-color:#ff4444;color:#ff8888;';
+	closeBtn.onclick = function() {
+		document.body.removeChild(overlay);
+	};
+	box.appendChild(closeBtn);
+
+	overlay.onclick = function(e) {
+		if (e.target === overlay) document.body.removeChild(overlay);
+	};
+
+	overlay.appendChild(box);
+	document.body.appendChild(overlay);
+}

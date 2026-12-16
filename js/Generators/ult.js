@@ -24,6 +24,7 @@ addLayer("ult", {
     exponent: 9,
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
+        if (hasUpgrade('hyp', 12)) mult = mult.times(upgradeEffect('hyp', 12))
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
@@ -33,6 +34,9 @@ addLayer("ult", {
     update(diff) {
         if (hasMilestone('univ', 2) && player.ult.points.eq(0) && player.points.lt(10)) {
             player.points = new Decimal(10)
+        }
+        if (hasUpgrade('hyp', 12)) {
+            player.ult.points = player.ult.points.add(new Decimal(1).times(tmp.ult.gainMult).times(diff))
         }
     },
     resetsNothing() {return hasMilestone('univ',2)},

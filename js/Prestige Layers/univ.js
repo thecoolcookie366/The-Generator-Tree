@@ -221,7 +221,7 @@ addLayer("univ", {
             effectDescription() {
                 return "<i>You can feel the electricity from far away.</i><br>" +
                     "Nerf: Money is CAPPED at 1e10, and mass does nothing.<br>" +
-                    "Buff: "
+                    "Buff: Unlock the next 2 generators."
             },
             done() { return player.univ.points.gte(3) },
             style() {

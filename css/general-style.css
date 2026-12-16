@@ -39,3 +39,23 @@ h1, h2, h3, b, input {
 	color: var(--points);
 	text-shadow: 0 0 10px var(--points);
 }
+
+@keyframes rainbowShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.rainbow-gen {
+    background-size: 300% 300% !important;
+    animation: rainbowShift 4s ease infinite;
+}
+
+.rainbow-text {
+    background: linear-gradient(120deg, #ff004c, #ff8800, #ffe600, #00e676, #00b0ff, #aa00ff, #ff004c);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rainbowShift 4s ease infinite;
+}

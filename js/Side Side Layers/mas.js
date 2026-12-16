@@ -330,6 +330,16 @@ addLayer("mas", {
                         return "Rolls: <span style='color: #ff4da6; font-weight: bold; text-shadow: 0px 0px 4px #ff00ff;'>" + formatWhole(player.mas.quantumDiceCharges || 0) + "</span>"
                     }],
                     "blank",
+                    ["display-text", function() { 
+                        if (!hasMilestone("mas", 5)) return ""
+                        let flux = player.mas.timeFlux || new Decimal(0)
+                        let totalSeconds = Math.floor(flux.toNumber() * 60)
+                        let hours = Math.floor(totalSeconds / 3600)
+                        let mins = Math.floor((totalSeconds % 3600) / 60)
+                        let secs = Math.floor(totalSeconds % 60)
+                        return "Time Flux: <span style='color: #f77f00; font-weight: bold;'>" + hours + "h " + mins + "m " + secs + "s</span>"
+                    }],
+                    "blank",
                     ["display-text", "<h3><span style='color: #a0a0a0;'>--- Resets ---</span></h3>"],
                     "blank",
                     ["display-text", function() { 
@@ -395,6 +405,20 @@ addLayer("mas", {
                         if (!(tmp.ult && tmp.ult.layerShown)) return ""
                         return "Ultra Generators: <span style='color: #aa00ff; font-weight: bold;'>" + formatWhole(player.ult.points) + "</span>"
                     }],
+                    ["display-text", function() { if (!(tmp.hyp && tmp.hyp.layerShown)) return ""; return "Hyper Generators: <span style='color: #ff00ff; font-weight: bold;'>" + formatWhole(player.hyp.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.spr && tmp.spr.layerShown)) return ""; return "Super Generators: <span style='color: #ff69c3; font-weight: bold;'>" + formatWhole(player.spr.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.ins && tmp.ins.layerShown)) return ""; return "Insane Generators: <span style='color: #988fff; font-weight: bold;'>" + formatWhole(player.ins.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.crz && tmp.crz.layerShown)) return ""; return "Crazy Generators: <span style='color: #74fff3; font-weight: bold;'>" + formatWhole(player.crz.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.omg && tmp.omg.layerShown)) return ""; return "Omega Generators: <span style='color: #02ffaf; font-weight: bold;'>" + formatWhole(player.omg.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.ast && tmp.ast.layerShown)) return ""; return "Astonishing Generators: <span style='color: #73ff00; font-weight: bold;'>" + formatWhole(player.ast.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.phn && tmp.phn.layerShown)) return ""; return "Phenomenal Generators: <span style='color: #ff7d00; font-weight: bold;'>" + formatWhole(player.phn.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.lud && tmp.lud.layerShown)) return ""; return "Ludicrous Generators: <span style='color: #ff1491; font-weight: bold;'>" + formatWhole(player.lud.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.ill && tmp.ill.layerShown)) return ""; return "Illegal Generators: <span style='color: #969696; font-weight: bold;'>" + formatWhole(player.ill.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.bsd && tmp.bsd.layerShown)) return ""; return "Based Generators: <span style='color: #fcffc3; font-weight: bold;'>" + formatWhole(player.bsd.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.ovc && tmp.ovc.layerShown)) return ""; return "Overclocked Generators: <span style='color: #2332ff; font-weight: bold;'>" + formatWhole(player.ovc.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.sig && tmp.sig.layerShown)) return ""; return "Sigma Generators: <span style='color: #d2be4b; font-weight: bold;'>" + formatWhole(player.sig.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.gtd && tmp.gtd.layerShown)) return ""; return "Goated Generators: <span style='color: #f0b4ff; font-weight: bold;'>" + formatWhole(player.gtd.points) + "</span>" }],
+                    ["display-text", function() { if (!(tmp.pek && tmp.pek.layerShown)) return ""; return "Peak Generators: <span style='color: #ffffff; font-weight: bold;'>" + formatWhole(player.pek.points) + "</span>" }],
                     "blank",
                     ["display-text", "<h3><span style='color: #a0a0a0;'>--- Side ---</span></h3>"],
                     "blank",
@@ -429,7 +453,36 @@ addLayer("mas", {
                     ["display-text", function() { 
                         if (!(tmp.rad && tmp.rad.layerShown)) return ""
                         return "Radioactivity: <span style='color: #39ff14; font-weight: bold;'>" + formatWhole(player.rad.points) + "%" + "</span>"
-                    }],,
+                    }],
+                    ["display-text", function() { 
+                        if (!(tmp.mass && tmp.mass.layerShown)) return ""
+                        let mass = player.mass.points
+                        let mltThreshold = Decimal.pow(10, 1e9)
+                        let str = formatWhole(mass) + " g"
+                        if (mass.gte(mltThreshold)) {
+                            let slowedMlt = mass.div(mltThreshold).log(2048).add(1)
+                            str = format(slowedMlt) + " mlt"
+                        } else if (mass.gte(1e56)) {
+                            str = format(mass.div(1e56)) + " uni"
+                        } else if (mass.gte(1e6)) {
+                            str = format(mass.div(1e6)) + " tons"
+                        } else if (mass.gte(1000)) {
+                            str = format(mass.div(1000)) + " kg"
+                        }
+                        return "Mass: <span style='color: #8a9ba8; font-weight: bold;'>" + str + "</span>"
+                    }],
+                    ["display-text", function() { 
+                        if (!(tmp.elc && tmp.elc.layerShown)) return ""
+                        return "Electricity: <span style='color: #ffe600; font-weight: bold;'>" + formatWhole(player.elc.points) + "</span>"
+                    }],
+                    ["display-text", function() { 
+                        if (!(tmp.chg && tmp.chg.layerShown)) return ""
+                        return "Charged Electricity: <span style='color: #2979ff; font-weight: bold;'>" + formatWhole(player.chg.points) + "</span>"
+                    }],
+                    ["display-text", function() { 
+                        if (!(tmp.drv && tmp.drv.layerShown)) return ""
+                        return "Derived Electricity: <span style='color: #ff2a2a; font-weight: bold;'>" + formatWhole(player.drv.points) + "</span>"
+                    }],
                     "blank"
                 ]
             },
