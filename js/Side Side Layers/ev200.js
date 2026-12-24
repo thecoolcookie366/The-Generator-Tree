@@ -1,3 +1,21 @@
+const DISCORD_INVITE_CODE = "aUbDYX5Z3a"
+let liveDiscordMembers = 200
+let discordFetched = false
+
+async function fetchDiscordMembers() {
+    if (discordFetched || !DISCORD_INVITE_CODE) return
+    discordFetched = true
+    try {
+        let apiPath = "/api/v9/invites/" + DISCORD_INVITE_CODE + "?with_counts=true"
+        let res = await fetch("https://discord.com" + apiPath)
+        if (!res.ok) return
+        let data = await res.json()
+        if (data && typeof data.approximate_member_count === "number") {
+            liveDiscordMembers = Math.max(200, data.approximate_member_count)
+        }
+    } catch (e) {}
+}
+
 addLayer("ev200", {
     name: "some stupid event",
     symbol: "200",
@@ -24,9 +42,11 @@ addLayer("ev200", {
     confettiGain() {
         let gain = new Decimal(1)
         if (hasUpgrade('ev200', 11)) gain = gain.times(3)
+        if (hasUpgrade('ev200', 12)) gain = gain.times(3)
         return gain
     },
     update(diff) {
+        if (!discordFetched) fetchDiscordMembers()
         if (layers.ev200.layerShown()) {
             player.ev200.confetti = player.ev200.confetti.add(tmp.ev200.confettiGain.times(diff))
         }
@@ -39,10 +59,23 @@ addLayer("ev200", {
             currencyDisplayName: "confetti",
             currencyInternalName: "confetti",
             currencyLayer: "ev200",
+            unlocked() { return liveDiscordMembers >= 210 },
+        },
+        12: {
+            title: "220 Members (woah)",
+            description: "x3 confetti. again.",
+            cost: new Decimal(66000),
+            currencyDisplayName: "confetti",
+            currencyInternalName: "confetti",
+            currencyLayer: "ev200",
+            unlocked() { return liveDiscordMembers >= 220 },
         },
     },
     tabFormat: [
         "blank",
+        ["display-text", function() {
+            return "Discord Members: <b style='color:#5865F2;'>" + liveDiscordMembers + "</b>"
+        }],
         ["display-text", function() {
             return "You have <h2 style='color:#eb459e;text-shadow:0 0 8px #eb459e;'>" + format(player.ev200.confetti) + "</h2> celebration confetti (+" + format(tmp.ev200.confettiGain) + "/s)"
         }],

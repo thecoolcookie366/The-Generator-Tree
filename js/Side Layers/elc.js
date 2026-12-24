@@ -27,7 +27,7 @@ addLayer("elc", {
     baseAmount() { return player.spr.points },
     type: "none",
     row: 12,
-    layerShown() { return hasUpgrade('spr', 11) || player.elc.points.gte(1) },
+    layerShown() { return isExperimental() && hasUpgrade('spr', 11) || player.elc.points.gte(1) },
     branches: ["hyp"],
 
     getActiveSlots() {

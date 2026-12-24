@@ -1,12 +1,20 @@
 // ************ Save stuff ************
-let getModID = () => modInfo.id ?? `${modInfo.name.replace(/\s+/g, '-')}-${modInfo.author.replace(/\s+/g, '-')}`;
 
+function isExperimental() {
+	return localStorage.getItem("tgt_experimental") === "true";
+}
+
+function getActiveSaveKey(baseId) {
+	let id = baseId || (modInfo.name + "-" + modInfo.author).replace(/ /g, "-");
+	return isExperimental() ? id + "_exp" : id;
+}
+
+let getModID = () => modInfo.id ?? `${modInfo.name.replace(/\s+/g, '-')}-${modInfo.author.replace(/\s+/g, '-')}`;
 function save(force) {
 	NaNcheck(player)
 	if (NaNalert && !force) return
-	localStorage.setItem(getModID(), btoa(unescape(encodeURIComponent(JSON.stringify(player)))));
-	localStorage.setItem(getModID()+"_options", btoa(unescape(encodeURIComponent(JSON.stringify(options)))));
-
+	localStorage.setItem(getActiveSaveKey(player.id), btoa(unescape(encodeURIComponent(JSON.stringify(player)))));
+	localStorage.setItem(getActiveSaveKey(player.id)+"_options", btoa(unescape(encodeURIComponent(JSON.stringify(options)))));
 }
 function startPlayerBase() {
 	return {
@@ -187,7 +195,7 @@ function fixData(defaultData, newData) {
 	}
 }
 function load() {
-	let get = localStorage.getItem(getModID());
+	let get = localStorage.getItem(getActiveSaveKey(modInfo.id));
 
 	if (get === null || get === undefined) {
 		player = getStartPlayer();
@@ -219,7 +227,7 @@ function load() {
 }
 
 function loadOptions() {
-	let get2 = localStorage.getItem(getModID()+"_options");
+	let get2 = localStorage.getItem(getActiveSaveKey(modInfo.id)+"_options");
 	if (get2) 
 		options = Object.assign(getStartOptions(), JSON.parse(decodeURIComponent(escape(atob(get2)))));
 	else 

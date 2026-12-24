@@ -36,6 +36,9 @@ addLayer("univ", {
     update(diff) {
         if ((player.univ.points.eq(3)) && (player.points.gt(1e10))) player.points = new Decimal(1e10)
     },
+    doReset(resettingLayer) {
+        return
+    },
     onPrestige(gain) {
         if (player.sup !== undefined) {
             player.sup.points = new Decimal(0)

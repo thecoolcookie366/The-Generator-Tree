@@ -33,8 +33,8 @@ addLayer("chg", {
     },
     branches: ["spr"],
     row: 13,
-    layerShown() { return hasUpgrade('elc', 24) || player.chg.points.gte(1) || hasUpgrade('chg',11) || player.drv.points.gte(1) || hasUpgrade('drv',11) },
-    resetsNothing() { return hasUpgrade('elc', 24) || player.chg.points.gte(1) || hasUpgrade('chg',11) || player.drv.points.gte(1) || hasUpgrade('drv',11) },
+    layerShown() { return isExperimental() && hasUpgrade('elc', 24) || player.chg.points.gte(1) || hasUpgrade('chg',11) || player.drv.points.gte(1) || hasUpgrade('drv',11) },
+    resetsNothing() { return isExperimental() && hasUpgrade('elc', 24) || player.chg.points.gte(1) || hasUpgrade('chg',11) || player.drv.points.gte(1) || hasUpgrade('drv',11) },
     onPrestige(gain) {
         if (new Decimal(gain).gte(1)) {
             let keep32 = hasUpgrade("elc", 32)

@@ -30,9 +30,9 @@ addLayer("hyp", {
         return new Decimal(1)
     },
     row: 12,
-    layerShown() { return player.univ.points.gte(3) || player.hyp.points.gte(1) },
-    resetsNothing() { return player.univ.points.gte(3) || player.hyp.points.gte(1) },
-    autoPrestige() { return player.univ.points.gte(3) || player.hyp.points.gte(1) },
+    layerShown() { return isExperimental() && player.univ.points.gte(3) || player.hyp.points.gte(1) },
+    resetsNothing() { return isExperimental() && player.univ.points.gte(3) || player.hyp.points.gte(1) },
+    autoPrestige() { return isExperimental() && player.univ.points.gte(3) || player.hyp.points.gte(1) },
     branches: ["ult"],
     gpGain() {
         if (player.hyp.points.lte(0)) return new Decimal(0)

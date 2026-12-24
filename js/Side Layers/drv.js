@@ -32,7 +32,7 @@ addLayer("drv", {
         return new Decimal(1)
     },
     row: 14,
-    layerShown() { return hasUpgrade('chg', 31) || player.drv.points.gte(1) || hasUpgrade('drv',11)},
+    layerShown() { return isExperimental() && (hasUpgrade('chg', 31) || player.drv.points.gte(1) || hasUpgrade('drv', 11)) },
     tabFormat: [
         "main-display",
         "prestige-button",
@@ -50,6 +50,7 @@ addLayer("drv", {
     resetsNothing() { return true },
     onPrestige(gain) {
         if (new Decimal(gain).gte(1)) {
+            player.drv.points = new Decimal(0)
             layerDataReset("elc")
             layerDataReset("chg")
         }

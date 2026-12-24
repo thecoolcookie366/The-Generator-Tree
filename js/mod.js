@@ -8,12 +8,14 @@ let modInfo = {
 		// Side Side Layers
 		"Side Side Layers/bst1.js",
 		"Side Side Layers/cmg.js",
+		"Side Side Layers/exp.js",
 		"Side Side Layers/inf.js",
 		"Side Side Layers/ev200.js",
 		"Side Side Layers/mas.js",
 		"Side Side Layers/plv.js",
 		"Side Side Layers/sott.js",
 		"Side Side Layers/sss.js",
+		"Side Side Layers/wrapped.js",
 
 		// Prestige Layers
 		"Prestige Layers/p.js",
@@ -401,9 +403,12 @@ function getPointGen() {
 	if (hasUpgrade("terri", 73)) gain = gain.times("1e308")
 	if ((hasMilestone("terri", 4))) gain = gain.pow(10)
 	if ((hasMilestone("mass", 31)) && (!hasMilestone("univ", 3))) gain = gain.pow(2)
-	if ((hasMilestone('univ', 3))) gain = new Decimal("0.001")
-	if (hasUpgrade('hyp', 14)) gain = gain.times(upgradeEffect('hyp', 14).mult)
-	if (hasUpgrade('chg', 24)) gain = gain.times(upgradeEffect('chg', 24))
+	if (hasMilestone('univ', 3)) {
+		if (!isExperimental()) return new Decimal(0)
+		gain = new Decimal("0.001")
+		if (hasUpgrade('hyp', 14)) gain = gain.times(upgradeEffect('hyp', 14).mult)
+		if (hasUpgrade('chg', 24)) gain = gain.times(upgradeEffect('chg', 24))
+	}
 	return gain
 }
 

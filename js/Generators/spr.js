@@ -48,9 +48,9 @@ addLayer("spr", {
     },
     branches: ['hyp'],
     row: 13,
-    layerShown() { return hasUpgrade('hyp', 24) || player.spr.points.gte(1) },
-    resetsNothing() { return hasUpgrade('hyp', 24) || player.spr.points.gte(1) },
-    autoPrestige() { return hasUpgrade('hyp', 24) || player.spr.points.gte(1) },
+    layerShown() { return isExperimental() && hasUpgrade('hyp', 24) || player.spr.points.gte(1) },
+    resetsNothing() { return isExperimental() && hasUpgrade('hyp', 24) || player.spr.points.gte(1) },
+    autoPrestige() { return isExperimental() && hasUpgrade('hyp', 24) || player.spr.points.gte(1) },
     onPrestige(gain) {
         if (new Decimal(gain).gte(1)) {
             if (!hasUpgrade('spr', 21)) {

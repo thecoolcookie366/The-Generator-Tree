@@ -24,7 +24,7 @@ addLayer("ins", {
     },
     branches: ['spr'],
     row: 14,
-    layerShown() { return hasUpgrade('drv', 11) || player.ins.points.gte(1) },
+    layerShown() { return isExperimental() && hasUpgrade('drv', 11) || player.ins.points.gte(1) },
     insanityGain() {
         if (player.ins.points.lte(0)) return new Decimal(0)
         return player.ins.points.pow(1.25).times(player.ins.resonance.add(1))
